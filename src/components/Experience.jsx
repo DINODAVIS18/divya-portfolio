@@ -1,4 +1,3 @@
-import React from 'react';
 import { Trophy, Award, Users, Code } from 'lucide-react';
 
 export default function Experience() {

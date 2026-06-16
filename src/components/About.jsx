@@ -1,6 +1,3 @@
-import React from 'react';
-import { Sparkles, Terminal, Code } from 'lucide-react';
-
 export default function About() {
   return (
     <section id="about" className="py-12 border-b border-slate-100 dark:border-slate-800/60 scroll-mt-20 w-full">

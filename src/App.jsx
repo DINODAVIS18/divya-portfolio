@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -12,9 +12,7 @@ export default function App() {
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('theme');
-      if (saved) return saved;
-      const pref = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      return pref ? 'dark' : 'light';
+      return saved || 'light';
     }
     return 'light';
   });
@@ -40,7 +38,12 @@ export default function App() {
       <Header theme={theme} toggleTheme={toggleTheme} />
 
       {/* Top Section: Hero with custom mint/emerald gradient background */}
-      <div className="w-full bg-gradient-to-b from-[#f0faf5] via-[#f7fcf9] to-white dark:from-[#061b14] dark:via-[#092119]/50 dark:to-[#0B0F19] border-b border-emerald-500/[0.04] dark:border-emerald-500/[0.02] relative">
+      <div className="w-full border-b border-emerald-500/[0.04] dark:border-emerald-500/[0.02] relative overflow-hidden">
+        {/* Light Mode Gradient Base */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#f0faf5] via-[#f7fcf9] to-white opacity-100 dark:opacity-0 transition-opacity duration-350 z-0"></div>
+        {/* Dark Mode Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#061b14] via-[#092119]/50 to-[#0B0F19] opacity-0 dark:opacity-100 transition-opacity duration-350 z-0"></div>
+
         {/* Premium background mesh glow blobs */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full pointer-events-none overflow-hidden z-0">
           <div className="absolute top-[-10%] left-[25%] w-[45%] h-[60%] rounded-full bg-emerald-400/10 dark:bg-emerald-500/5 blur-[120px] animate-pulse duration-[10s]"></div>

@@ -1,5 +1,3 @@
-import React from 'react';
-
 export default function Skills() {
   const coreSkills = [
     'Solidity', 'TypeScript', 'JavaScript', 'Python', 'C', 'Java', 'MySQL', 

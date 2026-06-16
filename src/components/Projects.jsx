@@ -1,4 +1,3 @@
-import React from 'react';
 import { Github, ArrowUpRight } from 'lucide-react';
 
 export default function Projects() {
